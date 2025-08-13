@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-sand-light: #eae6e1;
+  --color-sand-muted: #e5dfd8;
+  --color-gray-dark: #3d3d3d;
+  --color-gray-deep: #3a3a3a;
+  --color-olive-deep: #473e18;
+  --color-gray-muted: #6c6c6c;
+  --color-gray-steel: #3e3e3e;
+  --color-gray-charcoal: #363636;
+  --color-ivory-light: #fbfaf9;
+  --color-sand-section: #a29b93;
+  --text-size-22: 22px;
+  --text-size-28: 28px;
+  --text-h1-desktop: 58px;
+  --text-h2-desktop: 48px;
+  --text-h3-desktop: 32px;
+  --text-xxs: 10px;
+
+  --font-essentielle: 'Essentielle';
+  --font-royale: 'Royale';
+  --font-essentielle-bold: 'Essentielle Bold';
+  --font-essentielle-light: 'Essentielle Light';
+}
+
+@font-face {
+  font-family: 'Royale';
+  font-display: swap;
+  src: url('/src/fonts/LOREAL-Royale-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'Essentielle';
+  font-display: swap;
+  src: url('/src/fonts/LOREAL-Essentielle-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'Essentielle Bold';
+  font-display: swap;
+  font-weight: 700;
+  src: url('/src/fonts/LOREAL-Essentielle-Bold.ttf');
+}
+
+@font-face {
+  font-family: 'Essentielle Light';
+  font-display: swap;
+  font-weight: 300;
+  src: url('/src/fonts/LOREAL-Essentielle-Light.ttf');
+}
+
+@plugin '@tailwindcss/typography';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/container-queries';
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  .plv_orientation p {
+    @apply text-sm leading-5 md:text-base md:leading-6;
+  }
+
+  .pill_content p {
+    @apply text-sm leading-5 md:text-base md:leading-6;
+  }
+
+  .gradient {
+    @apply from-sand-muted bg-gradient-to-b to-white to-40%;
+  }
+
+  .filtered {
+    @apply bg-gray-muted text-white;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  strong {
+    @apply font-essentielle-bold;
+  }
+
+  article p {
+    @apply mt-4;
+  }
+}

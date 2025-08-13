@@ -1,0 +1,52 @@
+{
+  "name": "Loreal PWA",
+  "short_name": "Loreal PWA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#3a3a3a",
+  "theme_color": "#3a3a3a",
+  "description": "Um aplicativo intuitivo criado para exibir produtos, permitindo que os usuários explorem facilmente informações detalhadas, recursos e benefícios de cada item.",
+  "id": "/",
+  "screenshots": [
+    {
+      "src": "mobile.png",
+      "type": "image/png",
+      "sizes": "356x800"
+    },
+    {
+      "src": "desktop.png",
+      "type": "image/png",
+      "sizes": "2560x1228",
+      "form_factor": "wide"
+    }
+  ],
+  "icons": [
+    {
+      "src": "pwa-64x64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

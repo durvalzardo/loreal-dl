@@ -1,0 +1,51 @@
+{
+  "name": "loreal-front",
+  "private": true,
+  "version": "1.1.3",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "hmg": "vite build --mode staging && cd build && zip -vr9 gde-$(git branch --show-current)-hmg.zip . && scp gde-$(git branch --show-current)-hmg.zip loreal:~/",
+    "build": "vite build",
+    "preview": "vite preview",
+    "bundle": "cd build && zip -vr9 gde-$(git branch --show-current).zip .",
+    "prepublish": "npm run bundle",
+    "publish": "scp build/gde-$(git branch --show-current).zip loreal:~/",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "format": "prettier --write .",
+    "lint": "prettier --check . && eslint ."
+  },
+  "devDependencies": {
+    "@eslint/compat": "^1.3.1",
+    "@sveltejs/adapter-auto": "^3.3.1",
+    "@sveltejs/adapter-static": "^3.0.8",
+    "@sveltejs/kit": "^2.22.2",
+    "@sveltejs/vite-plugin-svelte": "^5.1.0",
+    "@tailwindcss/postcss": "^4.1.11",
+    "@vite-pwa/sveltekit": "^0.6.8",
+    "eslint": "^9.30.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-svelte": "^2.46.1",
+    "globals": "^15.15.0",
+    "prettier": "^3.6.2",
+    "prettier-plugin-svelte": "^3.4.0",
+    "prettier-plugin-tailwindcss": "^0.6.13",
+    "svelte": "^5.35.2",
+    "svelte-check": "^4.2.2",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.35.1",
+    "vite": "^6.3.5"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.2",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "@tailwindcss/vite": "^4.1.11",
+    "dexie": "^4.0.11",
+    "tailwind-merge": "^2.6.0",
+    "tailwind-variants": "^0.3.1"
+  }
+}

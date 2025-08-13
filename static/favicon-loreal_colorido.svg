@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.0.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Camada_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 200 200" style="enable-background:new 0 0 200 200;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:url(#SVGID_1_);}
+	.st1{fill:#3A3A3A;}
+	.st2{fill:#FFFFFF;}
+</style>
+<g>
+	<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="100" y1="5.087" x2="100" y2="197.4018">
+		<stop  offset="0.0251" style="stop-color:#A48650"/>
+		<stop  offset="0.0728" style="stop-color:#AF955F"/>
+		<stop  offset="0.2067" style="stop-color:#CBB983"/>
+		<stop  offset="0.3318" style="stop-color:#DFD39D"/>
+		<stop  offset="0.4435" style="stop-color:#EBE3AC"/>
+		<stop  offset="0.5307" style="stop-color:#EFE9B2"/>
+		<stop  offset="0.5965" style="stop-color:#E6DEA9"/>
+		<stop  offset="0.7117" style="stop-color:#CFC190"/>
+		<stop  offset="0.8616" style="stop-color:#AA9267"/>
+		<stop  offset="1" style="stop-color:#83613D"/>
+	</linearGradient>
+	<circle class="st0" cx="100" cy="101" r="98"/>
+</g>
+<g>
+	<g>
+		<polygon points="126.27,112.12 126.27,109.68 110.04,109.68 110.04,101.87 122.23,101.87 122.23,99.4 110.04,99.4 110.04,92.21 
+			126.27,92.21 126.27,89.78 106.68,89.78 106.68,112.12 		"/>
+	</g>
+	<g>
+		<polygon points="116.86,86.17 114.21,89.21 122.54,86.17 		"/>
+	</g>
+	<g>
+		<polygon points="156.1,112.11 175.9,112.11 175.9,109.68 159.15,109.68 159.15,89.78 156.1,89.78 		"/>
+	</g>
+	<g>
+		<path d="M138.96,89.78l-11.14,22.34h3.76l2.85-5.78h13.36l2.87,5.78h3.73l-11.15-22.34H138.96z M135.85,103.54l5.25-10.67
+			l5.31,10.67H135.85z"/>
+	</g>
+	<g>
+		<path d="M96.06,102.78c5.02-1.36,5.51-5.17,5.48-6.53c-0.3-3.99-2.94-6.46-7.67-6.46H80.06v22.33h3.15v-9.37h8.99l6.61,9.37h3.97
+			C102.77,112.11,98.02,105.81,96.06,102.78L96.06,102.78z M93.43,100.1H83.2v-7.68h10.59c2.43,0,3.81,1.16,4.3,2.63
+			c0.15,0.54,0.19,1.11,0.11,1.66c-0.07,0.56-0.26,1.09-0.54,1.58C96.78,99.79,95.1,100.11,93.43,100.1"/>
+	</g>
+	<g>
+		<path d="M61.03,111.23c-6.15,0-11.21-5.04-11.21-11.1c0-6.06,4.82-11.34,11.45-11.34c1.47-0.01,2.92,0.27,4.28,0.84
+			c1.36,0.56,2.6,1.4,3.64,2.45c1.04,1.05,1.87,2.31,2.43,3.69c0.56,1.38,0.85,2.86,0.85,4.36
+			C72.48,106.19,67.18,111.23,61.03,111.23z M61.14,86c-8.88,0-14.94,6.39-14.94,14.12c0,8.14,6.69,13.88,14.94,13.88
+			s14.93-5.66,14.93-13.88C76.07,92.39,69.94,86,61.14,86z"/>
+	</g>
+	<g>
+		<polygon points="38.27,97.68 40.54,97.68 44.67,89.78 41.35,89.78 		"/>
+	</g>
+	<g>
+		<polygon points="24.1,112.11 43.9,112.11 43.9,109.68 27.17,109.68 27.17,89.78 24.1,89.78 		"/>
+	</g>
+</g>
+</svg>
