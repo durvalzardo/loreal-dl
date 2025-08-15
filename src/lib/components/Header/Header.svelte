@@ -121,7 +121,7 @@
             onclick={openSearch}
           >
             {#if page.route.id?.startsWith('/(app)') && !search.status}
-              <span class="absolute top-1/2 right-3 -translate-y-1/2 translate-x-1/2">
+              <span class="absolute top-1/2 right-3 translate-x-1/2 -translate-y-1/2">
                 <Search {stroke}></Search>
               </span>
             {/if}
