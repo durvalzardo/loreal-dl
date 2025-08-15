@@ -3,15 +3,16 @@ import type { Brand } from '$lib/types/types';
 import { get } from './api';
 
 const fields = [
-  'id',
-  'name',
-  'logo',
-  'source',
-  'category.id',
-  'category.name',
-  'arrivals.*',
-  'golden_rules.*',
-  'pillars.*'
+  // 'id',
+  // 'name',
+  // 'logo',
+  // 'source',
+  // 'category.id',
+  // 'category.name',
+  // 'arrivals.*',
+  // 'golden_rules.*',
+  // 'pillars.*'
+  '*'
 ];
 
 export const getBrands = async (): Promise<Brand[]> =>

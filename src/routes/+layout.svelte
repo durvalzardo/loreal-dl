@@ -14,8 +14,7 @@
   import { drawer } from '$lib/stores/Drawer/state.svelte';
   import { fly } from 'svelte/transition';
   import '../app.css';
-  import Ecommerce from './(app)/ecommerce/+page.svelte';
-  import Priority from './(app)/priority/+page.svelte';
+  import Stories from './(app)/stories/[section]/+page.svelte';
   import Store from './(app)/store/+page.svelte';
 
   let { children } = $props();
@@ -41,7 +40,7 @@
 
     const lastWord = getLastWordFromURL(href);
     const width = window.innerWidth;
-    if (['ecommerce', 'priority', 'store'].includes(lastWord) && width <= 800) {
+    if (['cycle', 'rules', 'visuals'].includes(lastWord) && width <= 800) {
       const result = await preloadData(href);
       if (result.type === 'loaded' && result.status === 200) {
         pushState(href, { selected: result.data, id: lastWord });
@@ -130,16 +129,12 @@
   </div>
 {/if}
 
-<Dialog class="z-50" open={['ecommerce', 'priority', 'store'].includes(page.state.id)}>
+<Dialog class="z-50" open={['cycle', 'rules', 'visuals', 'store'].includes(page.state.id)}>
   {#if page.state.selected}
-    {#if page.state.id === 'ecommerce'}
-      <Ecommerce></Ecommerce>
-    {/if}
-    {#if page.state.id === 'priority'}
-      <Priority></Priority>
-    {/if}
     {#if page.state.id === 'store'}
-      <Store></Store>
+      <Store />
+    {:else}
+      <Stories />
     {/if}
   {/if}
 </Dialog>

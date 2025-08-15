@@ -3,7 +3,6 @@
   import Button from '$lib/components/Button/Button.svelte';
   import Card from '$lib/components/Card/Card.svelte';
   import Carousel from '$lib/components/Carousel/Carousel.svelte';
-  import Select from '$lib/components/Form/Select/Select.svelte';
   import { fade } from 'svelte/transition';
   import { goto } from '$app/navigation';
 
@@ -15,7 +14,7 @@
   const { brands } = data;
 
   let header = banners.data.find((banner) => banner.position === 'header');
-  let carrousel = banners.data.filter((banner) => banner.position === 'carrousel');
+  let carrousel = banners.data.filter((banner) => banner.position === 'secondary');
 
   const post = getLastPost();
 </script>
@@ -44,39 +43,27 @@
                 {header.name}
               </h2>
             </div>
-            <Button
-              href={header.link}
-              title={header.description}
-              name="see_more"
-              class="my-2 max-w-48 text-sm sm:py-3 sm:text-[18px]"
-              >{header.button ?? 'Veja mais'}</Button
-            >
           </div>
         </div>
       {/if}
     {/if}
   </section>
 
-  <section
-    class="bg-sand-section flex h-56 w-full flex-col items-center justify-center bg-cover bg-no-repeat sm:h-80"
-  >
+  <section class="flex w-full flex-col items-center justify-center bg-white bg-cover bg-no-repeat">
     <div class="flex w-full flex-col items-center justify-center gap-y-6 px-10">
       <h2
-        class="font-royale sm:text-h2-desktop max-w-44 text-center text-4xl sm:max-w-full sm:text-start"
+        class="font-royale sm:text-h2-desktop my-4 text-center text-3xl sm:max-w-full sm:text-start"
       >
-        <a href="/guide" data-sveltekit-preload-data="tap"> Guia de execução</a>
+        <a href="/guide" data-sveltekit-preload-data="tap">Marcas</a>
       </h2>
-      <Select
-        id="label"
-        name="label"
-        class="font-essentielle text-base sm:max-w-96 sm:px-6 sm:py-4"
-        type="normal"
-        placeholder="Selecione a Marca"
-        items={brands}
-        onChange={(item) => {
-          goto(`/brands/${item.slug}`);
-        }}
-      ></Select>
+
+      <div class="grid grid-cols-3">
+        {#each brands as brand}
+          <a href={`brands/${brand.slug}`}>
+            <AssetImage id={brand.logo} alt={brand.name} />
+          </a>
+        {/each}
+      </div>
     </div>
   </section>
 

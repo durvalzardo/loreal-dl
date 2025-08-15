@@ -5,7 +5,6 @@
   import { goto } from '$app/navigation';
   import { PUBLIC_API_URL } from '$env/static/public';
   import { drawer } from '$lib/stores/Drawer/state.svelte';
-  import { getCompanies } from '$lib/services/places.js';
 
   let { children, data } = $props();
 

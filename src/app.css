@@ -11,6 +11,7 @@
   --color-gray-charcoal: #363636;
   --color-ivory-light: #fbfaf9;
   --color-sand-section: #a29b93;
+  --color-lux: #d8dbe5;
   --text-size-22: 22px;
   --text-size-28: 28px;
   --text-h1-desktop: 58px;
@@ -84,7 +85,7 @@
   }
 
   .gradient {
-    @apply from-sand-muted bg-gradient-to-b to-white to-40%;
+    @apply from-lux bg-gradient-to-b to-white to-40%;
   }
 
   .filtered {

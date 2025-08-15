@@ -5,7 +5,6 @@
   import Divider from '$lib/components/Divider/Divider.svelte';
   import Dialog from '$lib/components/Drawer/Dialog.svelte';
   import Menu from '$lib/components/Menu/Menu.svelte';
-  import GoldenRulesPage from './golden_rules/+page.svelte';
   import NewPage from './new/+page.svelte';
   import PortfolioPage from './portfolio/+page.svelte';
   import { getBrand } from '$lib/stores/brands.svelte';
@@ -21,41 +20,6 @@
     [
       {
         id: 1,
-        name: 'Lançamentos',
-        url: `/brands/${brand?.slug}/new`,
-        children: [],
-        visible: brand?.arrivals?.length > 0
-      },
-      {
-        id: 2,
-        name: 'Portfólio',
-        url: `/brands/${brand.slug}/portfolio`,
-        children: [],
-        visible: brand?.pillars?.length > 0
-      },
-      {
-        id: 3,
-        name: 'Regras de Ouro',
-        url: `/brands/${brand.slug}/golden_rules`,
-        children: [],
-        visible: brand?.golden_rules?.length > 0
-      },
-      {
-        id: 4,
-        name: 'PLV',
-        url: `/brands/${brand.slug}/plv`,
-        children: [],
-        visible: plv.data.filter((item) => item.brand === brand.id).length > 0
-      },
-      {
-        id: 5,
-        name: 'Mix',
-        url: `/brands/${brand.slug}/mix`,
-        children: [],
-        visible: mix.data.filter((item) => item.brand === brand.id).length > 0
-      },
-      {
-        id: 6,
         name: 'Planogramas',
         url: `/brands/${brand.slug}/planograms`,
         children: [],
@@ -63,6 +27,27 @@
           planograms.data.filter(
             (item) => item.brand.id === brand.id || item.brand.id === brand?.source
           ).length > 0
+      },
+      {
+        id: 2,
+        name: 'Lançamentos',
+        url: `/brands/${brand?.slug}/new`,
+        children: [],
+        visible: brand?.arrivals?.length > 0
+      },
+      {
+        id: 3,
+        name: 'PLV',
+        url: `/brands/${brand.slug}/plv`,
+        children: [],
+        visible: plv.data.filter((item) => item.brand === brand.id).length > 0
+      },
+      {
+        id: 4,
+        name: 'Portfólio',
+        url: `/brands/${brand.slug}/portfolio`,
+        children: [],
+        visible: brand?.pillars?.length > 0
       }
     ].filter((item) => !(drawer.indirect && item.name === 'Portfólio'))
   );
@@ -132,9 +117,6 @@
       {/if}
       {#if page.state.id === 'portfolio'}
         <PortfolioPage></PortfolioPage>
-      {/if}
-      {#if page.state.id === 'golden_rules'}
-        <GoldenRulesPage></GoldenRulesPage>
       {/if}
     {/if}
   </Dialog>

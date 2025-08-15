@@ -37,7 +37,7 @@ type Schema = {
   plv: EntityTable<PLV, 'id'>;
 };
 
-const db = new Dexie('guiaexec-dpgp') as Dexie & Schema;
+const db = new Dexie('guiaexec-dl') as Dexie & Schema;
 
 const stores = {
   brands: 'id, name',

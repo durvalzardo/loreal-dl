@@ -45,7 +45,7 @@
       window.location.href = `${PUBLIC_API_URL}${path}`;
     };
     if (isLoreal && loginStep === 'sso') {
-      const ssoRedirect = 'https://guiaexec-dpgp.loreal.com.br/login?continue=';
+      const ssoRedirect = 'https://guiaexec-dl.loreal.com.br/login?continue=';
       redirect(`/auth/login/azure?redirect=${encodeURIComponent(ssoRedirect)}`);
       isLoading = false;
     } else if (loginStep === 'password' && userCredentials.password) {
@@ -91,7 +91,7 @@
   <meta name="description" content="Guia de Execução de PDV" />
 </svelte:head>
 
-<div class="bg-sand-light text-gray-deep relative flex w-full flex-1 flex-col justify-center">
+<div class="bg-lux text-gray-deep relative flex w-full flex-1 flex-col justify-center">
   <div class="flex flex-col items-center p-8 md:max-w-96 md:self-center">
     <h1 class="font-royale px-6 pt-6 pb-3 text-center text-3xl text-balance md:px-0 md:pb-8">
       Guia de Execução de PDV

@@ -49,10 +49,8 @@ export type Banner = {
   image: string;
   link: string;
   name: string;
-  position: 'header' | 'carrousel';
+  position: 'header' | 'secondary';
   status: string;
-  button: string;
-  description: string;
 };
 
 export type ContentPost = {

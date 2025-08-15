@@ -2,7 +2,7 @@ import { tv } from 'tailwind-variants';
 
 export const style = tv({
   slots: {
-    base: 'relative bg-white shadow-lg flex flex-col h-80 w-full rounded-2xl rounded-[18px]',
+    base: 'relative bg-white shadow-lg flex flex-col h-56 w-full rounded-2xl rounded-[18px]',
     content: 'flex-1',
     footer: ''
   },

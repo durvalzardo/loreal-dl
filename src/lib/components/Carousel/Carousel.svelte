@@ -72,21 +72,8 @@
         <div
           class="text-gray-dark absolute top-0 left-0 z-20 flex w-full flex-1 flex-col gap-y-2 p-5 sm:p-10"
           transition:transition={{}}
-        >
-          <h2 class="font-royale text-size-28 sm:text-h2-desktop">{item.name}</h2>
-          {#if item.description}
-            <p class="text-gray-deep sm:text-size-22 pb-4 text-sm">{@html item.description}</p>
-          {/if}
-
-          <Button
-            href={item.link}
-            title={item.button ?? 'Saiba como'}
-            name="saiba_como"
-            class="w-32 text-sm sm:w-max sm:px-6 sm:py-3 sm:text-[18px]"
-            >{item.button ?? 'Saiba como'}</Button
-          >
-        </div>
-        <div transition:fade class="absolute bottom-0 h-max w-full">
+        ></div>
+        <div transition:fade class="absolute h-max w-full">
           <AssetImage
             id={item.image}
             alt={item.name}

@@ -7,7 +7,7 @@ import { build, files, version } from '$service-worker';
 
 const CACHE = `cache-${version}`;
 const ASSETS = [...build, ...files];
-const STATIC_CACHE = 'dpgp-static';
+const STATIC_CACHE = 'dl-static';
 const STATIC_PATHS = ['/cms/assets/'];
 
 const shouldCache = (url) => {

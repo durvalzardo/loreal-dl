@@ -11,7 +11,6 @@
   const {} = style();
 </script>
 
-<!-- <div transition:fly class="fixed inset-0 z-50 w-full bg-black/50"></div> -->
 <div {...props} transition:fly={{ x: -200 }} class={twMerge(style(), props.class?.toString())}>
   {@render children?.()}
 </div>

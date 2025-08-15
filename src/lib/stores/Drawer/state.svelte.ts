@@ -1,57 +1,57 @@
 import type { MenuItem } from '$lib/types/types';
 
 const menu: MenuItem[] = [
+  // {
+  //   id: 0,
+  //   name: 'Ambientes',
+  //   url: '',
+  //   children: [],
+  //   hasChildren: false
+  // },
+  // {
+  //   id: 1,
+  //   name: 'Categorias',
+  //   url: '',
+  //   children: [],
+  //   hasChildren: false
+  // },
   {
     id: 0,
-    name: 'Ambientes',
-    url: '',
+    name: 'Orientações de Ciclo',
+    url: '/stories/cycle',
     children: [],
     hasChildren: false
   },
   {
     id: 1,
-    name: 'Categorias',
-    url: '',
+    name: 'Regras de Ouro',
+    url: '/stories/rules',
     children: [],
     hasChildren: false
   },
   {
     id: 2,
-    name: 'Prioridade por Canal',
-    url: '/priority',
+    name: 'Visuais',
+    url: '/stories/visuals',
     children: [],
     hasChildren: false
   },
   {
     id: 3,
-    name: 'Guia Promotor',
-    url: '/store',
+    name: 'Manutenção',
+    url: '/forms',
     children: [],
     hasChildren: false
   },
   {
     id: 4,
-    name: 'Móveis',
-    url: '',
-    children: [],
-    hasChildren: false
-  },
-  {
-    id: 5,
-    name: 'Pesquisar ambiente',
-    url: '/places',
-    children: [],
-    hasChildren: false
-  },
-  {
-    id: 6,
     name: 'Pílulas de Conteúdo',
     url: '/pills',
     children: [],
     hasChildren: false
   },
   {
-    id: 7,
+    id: 5,
     name: 'Perguntas Frequentes',
     url: '/faq',
     children: [],

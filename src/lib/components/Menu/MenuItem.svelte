@@ -58,7 +58,7 @@
   >
     <Accordion
       class={twMerge(
-        'bg-sand-muted text-gray-dark border-sand-muted border-b',
+        'bg-lux text-gray-dark border-lux border-b',
         count === 0 && 'text-size-22',
         count > 0 && 'bg-ivory-light text-lg',
         count > 1 && 'bg-white text-lg',
@@ -73,7 +73,7 @@
 {:else}
   <Accordion
     class={twMerge(
-      'bg-sand-muted text-gray-dark border-sand-muted border-b',
+      'bg-lux text-gray-dark border-lux border-b',
       count === 0 && 'text-size-22',
       count > 0 && 'bg-ivory-light text-lg',
       count > 1 && 'bg-white text-xs',

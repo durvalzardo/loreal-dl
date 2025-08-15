@@ -9,38 +9,37 @@
   const menu = [
     drawer.menu.find(({ name }) => name === 'Categorias'),
     {
+      id: 0,
+      name: 'Orientações de Ciclo',
+      url: '/stories/cycle',
+      children: []
+    },
+    {
+      id: 1,
+      name: 'Regras de Ouro',
+      url: '/stories/rules',
+      children: []
+    },
+    {
       id: 2,
-      name: 'Prioridade por Canal',
-      url: '/priority',
+      name: 'Visuais',
+      url: '/stories/visuals',
       children: []
     },
     {
       id: 3,
-      name: 'Guia Promotor',
-      url: '/store',
+      name: 'Manutenção',
+      url: '/forms',
       children: []
     },
-
     {
       id: 4,
-      name: 'Móveis',
-      url: '/furniture',
-      children: []
-    },
-    // {
-    //   id: 5,
-    //   name: 'Ecommerce',
-    //   url: '/ecommerce',
-    //   children: []
-    // },
-    {
-      id: 6,
       name: 'Pílulas de Conteúdo',
       url: '/pills',
       children: []
     },
     {
-      id: 7,
+      id: 5,
       name: 'Perguntas Frequentes',
       url: '/faq',
       children: []
