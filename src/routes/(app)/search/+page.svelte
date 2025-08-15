@@ -2,7 +2,6 @@
   import { page } from '$app/state';
   import Breadcrumb from '$lib/components/Breadcrumb/Breadcrumb.svelte';
   import Divider from '$lib/components/Divider/Divider.svelte';
-  import Furniture from '../furniture/[place_id]/components/Furniture.svelte';
   import MixCard from '../brands/[slug]/mix/MixCard.svelte';
   import Planogram from '../brands/[slug]/planograms/components/Planogram.svelte';
   import Plv from '../brands/[slug]/plv/plv.svelte';
@@ -44,11 +43,7 @@
         <!-- <h2 class="text-size-22 font-essentielle-bold text-center">{key}</h2> -->
 
         {#each value as item}
-          {#if key === 'Móveis'}
-            <a href="/furniture/{item.product_place.id}?selected={item.id}">
-              <Furniture {item} />
-            </a>
-          {:else if key === 'Planogramas'}
+          {#if key === 'Planogramas'}
             <a href="/brands/{item.brand.slug}/planograms?selected={item.id}&tab={item.type}">
               <Planogram {item} />
             </a>
