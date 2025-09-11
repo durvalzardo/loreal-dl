@@ -3,8 +3,6 @@
   import type { SvelteHTMLElements } from 'svelte/elements';
   import { fade, type TransitionConfig } from 'svelte/transition';
   import { twMerge } from 'tailwind-merge';
-  import Button from '../Button/Button.svelte';
-  import Card from '../Card/Card.svelte';
   import CarouselControlButton from './CarouselControlButton.svelte';
   import { style } from './style';
   import AssetImage from '../Image/AssetImage.svelte';
@@ -60,20 +58,20 @@
 <div
   bind:this={carousel}
   {...props}
-  class={twMerge(base(), props.class?.toString())}
+  class={twMerge('relative', base(), props.class?.toString())}
   use:loop={duration}
 >
   {#if items.length > 0}
     {@const item = items[itemsState.index]}
-
-    <Card class="overflow-hidden sm:h-[800px]">
+    <div class="overflow-hidden">
+      <!-- Repeated image to keep size constant -->
+      <AssetImage
+        id={item.image}
+        alt={item.name}
+        imageClass="sm:w-full sm:h-full sm:object-cover sm:object-bottom"
+      ></AssetImage>
       {#key itemsState.index}
-        <div class="absolute top-0 z-10 h-full w-full" transition:transition={{}}></div>
-        <div
-          class="text-gray-dark absolute top-0 left-0 z-20 flex w-full flex-1 flex-col gap-y-2 p-5 sm:p-10"
-          transition:transition={{}}
-        ></div>
-        <div transition:fade class="absolute h-max w-full">
+        <div transition:fade class="absolute top-0 z-10 w-full">
           <AssetImage
             id={item.image}
             alt={item.name}
@@ -81,11 +79,8 @@
           ></AssetImage>
         </div>
       {/key}
-    </Card>
+    </div>
 
-    <div
-      class="absolute inset-0 top-0 left-0 z-10 bg-linear-to-b from-white/80 from-20% to-transparent"
-    ></div>
     <div class="flex items-center justify-center gap-x-2 pt-4">
       {#each items as item, index}
         <CarouselControlButton selected={index === itemsState.index} onclick={nextSlide}
