@@ -112,6 +112,14 @@ export const load: LayoutLoad = async ({ fetch }) => {
         categories_menu.children = Object.values(categories);
       }
 
+      drawer.menu[0].children = brands.map(({ id, slug, name }) => ({
+        id,
+        name,
+        url: `/brands/${slug}`,
+        children: [],
+        hasChildren: false
+      }));
+
       // const verticals_menu = drawer.menu.find(({ name }) => name === 'Ambientes');
       // if (verticals_menu) {
       //   const brand_plg_verticals = planograms.reduce((acc, cur) => {
@@ -158,7 +166,7 @@ export const load: LayoutLoad = async ({ fetch }) => {
         );
         // Golden Rules
         brands.forEach(({ golden_rules }) =>
-          golden_rules.forEach(
+          golden_rules?.forEach(
             ({ directus_files_id: img }) => img && prefetchImages.add(`${img}?key=lg`)
           )
         );

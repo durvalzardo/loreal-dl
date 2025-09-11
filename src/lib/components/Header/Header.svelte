@@ -76,8 +76,8 @@
       {...props}
       class={twMerge(
         base(),
-        page.url.pathname === '/' && 'absolute top-0 z-40 bg-transparent',
-        page.url.pathname === '/' && y > 10 && 'opacity-0',
+        page.url.pathname === '/' && ' bg-black',
+        page.url.pathname === '/xxx' && y > 10 && 'opacity-0',
         'sm:flex sm:items-center sm:justify-center'
       )}
     >
@@ -93,13 +93,17 @@
         <a href="/" title="Loreal">
           <span class="block md:hidden">
             {#if page.url.pathname === '/'}
-              <LorealLight></LorealLight>
+              <img src="/loreal-white.png" width="122" alt="L'Oreal Luxe" />
             {:else}
-              <Loreal></Loreal>
+              <img src="/loreal.png" width="122" alt="L'Oreal Luxe" />
             {/if}
           </span>
           <span class="hidden md:block">
-            <LorealDesktop color={page.url.pathname === '/' ? 'light' : 'dark'}></LorealDesktop>
+            {#if page.url.pathname === '/'}
+              <img src="/loreal-white.png" width="191" alt="L'Oreal Luxe" />
+            {:else}
+              <img src="/loreal-white.png" width="191" alt="L'Oreal Luxe" />
+            {/if}
           </span>
         </a>
 

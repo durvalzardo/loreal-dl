@@ -24,8 +24,6 @@
 
     if (!browser) return;
 
-    await getCompanies();
-
     if (data.prefetchImages) {
       data.prefetchImages.forEach((image) => {
         const link = document.createElement('link');

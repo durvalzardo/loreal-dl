@@ -63,7 +63,7 @@
         items: planograms.data.filter(
           (planogram) =>
             planogram.type === type.id &&
-            planogram.brand.id === (type.id === 'share' ? brand?.id : brandId)
+            planogram.brand?.id === (type.id === 'share' ? brand?.id : brandId)
         )
       }))
       .filter(({ items }) => items.length > 0),

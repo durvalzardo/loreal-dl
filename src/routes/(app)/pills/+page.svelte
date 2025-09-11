@@ -5,7 +5,7 @@
 
   const state = $state({
     items: content.data
-      .filter((item) => ![2, 3].includes(item.category))
+      .filter((item) => ![2, 3, 9, 10].includes(item.category))
       .sort((a, b) => {
         const dateA = new Date(a.date_created);
         const dateB = new Date(b.date_created);

@@ -168,3 +168,9 @@ export type Company = {
   size: number;
   vertical: number;
 };
+
+export type Form = {
+  id: number;
+  name: string;
+  link: string;
+};

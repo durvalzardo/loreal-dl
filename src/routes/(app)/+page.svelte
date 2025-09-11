@@ -28,38 +28,22 @@
 <div>
   <section class="relative w-full bg-gray-800 bg-cover bg-no-repeat">
     {#if header}
-      <AssetImage id={header.image} alt={header.name} imageClass="object-cover w-full md:h-[580px]"
+      <AssetImage id={header.image} alt={header.name} imageClass="object-cover w-full md:h-[580px] "
       ></AssetImage>
-      {#if !search.status}
-        <div
-          transition:fade
-          class="absolute bottom-6 flex max-w-80 flex-col gap-y-3 px-6 text-lg sm:flex sm:max-w-full sm:items-center sm:justify-center"
-        >
-          <div class="flex max-w-6xl flex-col sm:mb-10">
-            <div>
-              <h2
-                class="font-royale text-size-22 sm:text-h2-desktop leading-8 text-white sm:leading-14"
-              >
-                {header.name}
-              </h2>
-            </div>
-          </div>
-        </div>
-      {/if}
     {/if}
   </section>
 
   <section class="flex w-full flex-col items-center justify-center bg-white bg-cover bg-no-repeat">
     <div class="flex w-full flex-col items-center justify-center gap-y-6 px-10">
-      <h2
-        class="font-royale sm:text-h2-desktop my-4 text-center text-3xl sm:max-w-full sm:text-start"
+      <h3
+        class="font-royale sm:text-h3-desktop mt-8 text-center text-xl sm:max-w-full sm:text-start"
       >
         <a href="/guide" data-sveltekit-preload-data="tap">Marcas</a>
-      </h2>
+      </h3>
 
-      <div class="grid grid-cols-3">
+      <div class="grid grid-cols-3 gap-4">
         {#each brands as brand}
-          <a href={`brands/${brand.slug}`}>
+          <a href={`brands/${brand.slug}`} class="min-h-20 hover:bg-gray-100">
             <AssetImage id={brand.logo} alt={brand.name} />
           </a>
         {/each}

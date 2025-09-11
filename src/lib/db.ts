@@ -8,6 +8,7 @@ import type {
   ContentCategory,
   ContentPost,
   Faq,
+  Form,
   Notification,
   Place,
   Planogram,
@@ -24,6 +25,7 @@ type Schema = {
   channels: EntityTable<Channel, 'id'>;
   companies: EntityTable<Company, 'cnpj'>;
   faq: EntityTable<Faq, 'id'>;
+  forms: EntityTable<Form, 'id'>;
   notifications: EntityTable<Notification, 'id'>;
   places: EntityTable<Place, 'id'>;
   planograms: EntityTable<Planogram, 'id'>;
@@ -45,6 +47,7 @@ const stores = {
   companies: 'cnpj, name',
   channels: 'id',
   faq: 'id',
+  forms: 'id',
   notifications: 'id',
   places: 'id, title',
   planograms: 'id, title',

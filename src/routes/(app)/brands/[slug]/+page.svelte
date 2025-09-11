@@ -21,11 +21,11 @@
       {
         id: 1,
         name: 'Planogramas',
-        url: `/brands/${brand.slug}/planograms`,
+        url: `/brands/${brand?.slug}/planograms`,
         children: [],
         visible:
           planograms.data.filter(
-            (item) => item.brand.id === brand.id || item.brand.id === brand?.source
+            (item) => item.brand?.id === brand?.id || item.brand?.id === brand?.source
           ).length > 0
       },
       {
@@ -38,14 +38,14 @@
       {
         id: 3,
         name: 'PLV',
-        url: `/brands/${brand.slug}/plv`,
+        url: `/brands/${brand?.slug}/plv`,
         children: [],
-        visible: plv.data.filter((item) => item.brand === brand.id).length > 0
+        visible: plv.data.filter((item) => item.brand === brand?.id).length > 0
       },
       {
         id: 4,
         name: 'Portfólio',
-        url: `/brands/${brand.slug}/portfolio`,
+        url: `/brands/${brand?.slug}/portfolio`,
         children: [],
         visible: brand?.pillars?.length > 0
       }
@@ -82,7 +82,7 @@
   <meta name="description" content="Marcas" />
 </svelte:head>
 
-<Breadcrumb href="/guide">
+<Breadcrumb href="/">
   <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M7 1L1 7L7 13" stroke="white" stroke-linecap="round" stroke-linejoin="round" />
   </svg>

@@ -14,10 +14,12 @@
   const { primary } = style();
 </script>
 
-<div class={twMerge(primary(), props.class?.toString())}>
-  {#each items as { name, children, url, visible }}
-    {#if visible !== false}
-      <MenuItem {name} items={children} {url} count={0} {chevron_enabled} {onnavigate}></MenuItem>
-    {/if}
-  {/each}
-</div>
+{#if items && items?.filter(Boolean)?.length}
+  <div class={twMerge(primary(), props.class?.toString())}>
+    {#each items.filter(Boolean) as { name, children, url, visible }}
+      {#if visible !== false}
+        <MenuItem {name} items={children} {url} count={0} {chevron_enabled} {onnavigate}></MenuItem>
+      {/if}
+    {/each}
+  </div>
+{/if}

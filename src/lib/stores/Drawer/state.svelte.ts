@@ -1,4 +1,6 @@
 import type { MenuItem } from '$lib/types/types';
+import { brandStore } from '$lib/stores/brands.svelte';
+import { get } from 'svelte/store';
 
 const menu: MenuItem[] = [
   // {
@@ -15,12 +17,19 @@ const menu: MenuItem[] = [
   //   children: [],
   //   hasChildren: false
   // },
+  // {
+  //   id: 0,
+  //   name: 'Orientações de Ciclo',
+  //   url: '/stories/cycle',
+  //   children: [],
+  //   hasChildren: false
+  // },
   {
     id: 0,
-    name: 'Orientações de Ciclo',
-    url: '/stories/cycle',
+    name: 'Marcas',
+    url: '',
     children: [],
-    hasChildren: false
+    hasChildren: true
   },
   {
     id: 1,

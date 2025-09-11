@@ -22,17 +22,18 @@
     }
   };
 
-  const section = $derived(sections[page?.params?.section]);
-  const title = $derived(section?.title);
-  const post = $derived(content.data.find(({ category }) => category === section?.category_id));
-  const items = $derived(
+  let pageSection = $derived(page.params.section);
+  let section = $derived(sections[pageSection]);
+  let title = $derived(section?.title);
+  let post = $derived(content.data.find(({ category }) => category === section?.category_id));
+  let items = $derived(
     post?.files.map(({ id, directus_files_id }) => ({ id, url: directus_files_id }))
   );
 
   let item = $state(items?.length ? items[0] : null);
 
   afterNavigate(() => {
-    if (!Object.hasOwn(sections, page.params.section)) {
+    if (!Object.hasOwn(sections, pageSection)) {
       error(404);
     }
   });

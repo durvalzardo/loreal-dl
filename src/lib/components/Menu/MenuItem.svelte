@@ -47,15 +47,7 @@
 {/snippet}
 
 {#if url}
-  <a
-    href={url}
-    class="text-size-22 w-full"
-    onclick={async (e) => {
-      if (onnavigate) {
-        await onnavigate(e);
-      }
-    }}
-  >
+  <a href={url} target={url.startsWith('http') ? '_blank' : '_self'} class="text-size-22 w-full">
     <Accordion
       class={twMerge(
         'bg-lux text-gray-dark border-lux border-b',
