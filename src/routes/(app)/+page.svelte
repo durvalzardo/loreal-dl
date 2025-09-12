@@ -7,7 +7,6 @@
 
   import { banners } from '$lib/stores/banners.svelte.js';
   import { getLastPost } from '$lib/stores/content.svelte.js';
-  // import { search } from '$lib/stores/search.svelte.js';
 
   const { data } = $props();
   const { brands } = data;
@@ -26,7 +25,7 @@
 <div>
   <section class="relative w-full bg-white bg-cover bg-no-repeat">
     {#if header}
-      <Carousel items={header} transition={(node) => fade(node, { duration: 1000 })} duration={4000}
+      <Carousel items={header} transition={(node) => fade(node, { duration: 1000 })} duration={8000}
       ></Carousel>
     {/if}
   </section>

@@ -6,19 +6,29 @@
 
   type Menu = SvelteHTMLElements['div'] & {
     items?: any[];
+    btnClass?: string;
     chevron_enabled?: boolean;
     onnavigate?: (event: MouseEvent) => Promise<void>;
   };
 
-  let { items = [], chevron_enabled, onnavigate, ...props }: Menu = $props();
+  let { items = [], btnClass = '', chevron_enabled, onnavigate, ...props }: Menu = $props();
   const { primary } = style();
 </script>
 
 {#if items && items?.filter(Boolean)?.length}
+  {props.class}
   <div class={twMerge(primary(), props.class?.toString())}>
     {#each items.filter(Boolean) as { name, children, url, visible }}
       {#if visible !== false}
-        <MenuItem {name} items={children} {url} count={0} {chevron_enabled} {onnavigate}></MenuItem>
+        <MenuItem
+          {name}
+          class={btnClass}
+          items={children}
+          {url}
+          count={0}
+          {chevron_enabled}
+          {onnavigate}
+        ></MenuItem>
       {/if}
     {/each}
   </div>

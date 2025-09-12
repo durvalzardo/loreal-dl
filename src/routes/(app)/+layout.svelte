@@ -40,7 +40,7 @@
   <svelte:boundary>
     {@render children()}
     {#snippet pending()}
-      Carregando...
+      <div class="font-essentielle w-full py-8 text-center">Carregando...</div>
     {/snippet}
   </svelte:boundary>
 </div>
