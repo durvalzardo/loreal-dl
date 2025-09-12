@@ -26,6 +26,7 @@ import { getBanners } from '$lib/services/banners';
 import { setBanners } from '$lib/stores/banners.svelte';
 import { getProductChannels, getProductVerticals } from '$lib/services/product';
 import { setProductChannels, setProductVerticals } from '$lib/stores/product.svelte';
+import { getMix, getMixCategories, getMixFamilies } from '$lib/services/mix';
 import { setFaqs } from '$lib/stores/faq.svelte';
 import { getFaq } from '$lib/services/faq';
 import { getPLV } from '$lib/services/plv';
@@ -59,7 +60,7 @@ export const load: LayoutLoad = async ({ fetch }) => {
     getPLV(),
     getNotifications()
   ]).then(
-    ([
+    async ([
       brandsData,
       faqData,
       planogramsData,
@@ -97,6 +98,8 @@ export const load: LayoutLoad = async ({ fetch }) => {
         goto('/login');
         return;
       }
+
+      await Promise.all([getMix(), getMixCategories(), getMixFamilies()]);
 
       const categories = brands.reduce((acc, brand) => {
         // const category = brand.category;

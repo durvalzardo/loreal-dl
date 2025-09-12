@@ -133,7 +133,7 @@
 </h2>
 <Divider></Divider>
 <div
-  class="bg-sand-muted flex flex-col gap-2 px-10 py-6 text-center sm:flex-row sm:items-center sm:justify-center sm:py-8"
+  class="bg-lux flex flex-col gap-2 px-10 py-6 text-center sm:flex-row sm:items-center sm:justify-center sm:py-8"
 >
   <Select
     class="font-essentielle-bold text-base md:max-w-96"

@@ -19,14 +19,14 @@
 </script>
 
 <svelte:head>
-  <title>Portfólio - {brand?.name}</title>
-  <meta name="description" content="Portfólio" />
+  <title>Display Vigente - {brand?.name}</title>
+  <meta name="description" content="Display Vigente" />
 </svelte:head>
 
 <Storyline items={pillars} bind:item onclose={() => history.back()}>
   {#snippet header()}
     <div class="flex w-full flex-col items-center justify-center">
-      <h1 class="text-size-22 md:text-h2-desktop md:pb-8">Portfólio</h1>
+      <h1 class="text-size-22 md:text-h2-desktop md:pb-8">Display Vigente</h1>
       <div class="block max-w-1/3 sm:hidden">
         <BrandLogo {brand} />
       </div>

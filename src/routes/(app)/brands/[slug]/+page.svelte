@@ -9,12 +9,12 @@
   import PortfolioPage from './portfolio/+page.svelte';
   import { getBrand } from '$lib/stores/brands.svelte';
   import AssetImage from '$lib/components/Image/AssetImage.svelte';
-  import { plv } from '$lib/stores/plv.svelte';
-  import { mix } from '$lib/stores/product.svelte';
   import { planograms } from '$lib/stores/planograms.svelte';
   import { drawer } from '$lib/stores/Drawer/state.svelte';
+  import { getMixByBrand } from '$lib/services/mix';
 
   const brand = $derived(getBrand(page.params.slug));
+  const mix = $derived(await getMixByBrand(brand?.id));
 
   const menu = $derived(
     [
@@ -37,20 +37,23 @@
       },
       {
         id: 3,
-        name: 'PLV',
-        url: `/brands/${brand?.slug}/plv`,
+        name: 'MIX',
+        url: `/brands/${brand?.slug}/mix`,
         children: [],
-        visible: plv.data.filter((item) => item.brand === brand?.id).length > 0
+        visible: mix?.length > 0
       },
       {
         id: 4,
-        name: 'Portfólio',
+        name: 'Display Vigente',
         url: `/brands/${brand?.slug}/portfolio`,
         children: [],
         visible: brand?.pillars?.length > 0
       }
-    ].filter((item) => !(drawer.indirect && item.name === 'Portfólio'))
+    ].filter((item) => !(drawer.indirect && item.name === 'Display Vigente'))
   );
+
+  console.log(brand?.id);
+  setTimeout(() => console.log(mix[0]), 500);
 
   async function onNavigate(event: MouseEvent) {
     event.preventDefault();

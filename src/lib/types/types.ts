@@ -174,3 +174,26 @@ export type Form = {
   name: string;
   link: string;
 };
+
+export type Mix = {
+  id: number;
+  brand: number;
+  ean: string;
+  description: string;
+  family: number;
+  category: number;
+  vertical: number;
+  type: number;
+};
+
+export type MixCategory = {
+  id: number;
+  name: string;
+};
+
+export type MixFamily = {
+  id: number;
+  brand: number;
+  name: string;
+  image: string;
+};

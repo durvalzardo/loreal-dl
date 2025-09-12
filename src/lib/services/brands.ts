@@ -11,8 +11,8 @@ const fields = [
   // 'category.name',
   // 'arrivals.*',
   // 'golden_rules.*',
-  // 'pillars.*'
-  '*'
+  '*',
+  'pillars.*'
 ];
 
 export const getBrands = async (): Promise<Brand[]> =>
