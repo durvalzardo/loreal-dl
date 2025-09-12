@@ -70,7 +70,6 @@
   onMount(async () => {
     families = await getMixFamilies();
     mix = await getMixByBrand(brand?.id);
-    console.log(mix);
 
     ids = filterItems();
 

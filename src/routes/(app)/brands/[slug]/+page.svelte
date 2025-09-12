@@ -52,7 +52,6 @@
     ].filter((item) => !(drawer.indirect && item.name === 'Display Vigente'))
   );
 
-  console.log(brand?.id);
   setTimeout(() => console.log(mix[0]), 500);
 
   async function onNavigate(event: MouseEvent) {
