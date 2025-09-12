@@ -13,7 +13,6 @@ import type {
   Channel,
   Vertical,
   Faq,
-  PLV,
   Notification
 } from '$lib/types/types';
 import { setNotification } from '$lib/stores/notifications.svelte';
@@ -29,8 +28,6 @@ import { setProductChannels, setProductVerticals } from '$lib/stores/product.sve
 import { getMix, getMixCategories, getMixFamilies } from '$lib/services/mix';
 import { setFaqs } from '$lib/stores/faq.svelte';
 import { getFaq } from '$lib/services/faq';
-import { getPLV } from '$lib/services/plv';
-import { setPLV } from '$lib/stores/plv.svelte';
 import { getNotifications } from '$lib/services/notifications';
 
 export const load: LayoutLoad = async ({ fetch }) => {
@@ -45,7 +42,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
   let banners: Banner[] = [];
   let verticals: Vertical[] = [];
   let notifications: Notification[] = [];
-  let plv: PLV[] = [];
   const prefetchImages: Set<string> = new Set();
 
   await Promise.all([
@@ -57,7 +53,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
     getProductChannels(),
     getProductVerticals(),
     getBanners(),
-    getPLV(),
     getNotifications()
   ]).then(
     async ([
@@ -69,7 +64,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
       channelsData,
       verticalsData,
       bannersData,
-      plvData,
       notificationsData
     ]) => {
       brands = brandsData;
@@ -80,7 +74,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
       channels = channelsData;
       verticals = verticalsData;
       banners = bannersData;
-      plv = plvData;
       notifications = notificationsData;
 
       setBrands(brands);
@@ -91,7 +84,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
       setProductChannels(channels);
       setProductVerticals(verticals);
       setBanners(banners);
-      setPLV(plv);
       setNotification(notifications?.[0]);
 
       if (!brands?.length) {
@@ -122,38 +114,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
         children: [],
         hasChildren: false
       }));
-
-      // const verticals_menu = drawer.menu.find(({ name }) => name === 'Ambientes');
-      // if (verticals_menu) {
-      //   const brand_plg_verticals = planograms.reduce((acc, cur) => {
-      //     const brand_id = String(cur.brand.id);
-      //     if (!acc.hasOwnProperty(cur.brand.id)) {
-      //       acc[brand_id] = new Set();
-      //     }
-      //     acc[brand_id].add(cur.vertical.id);
-      //     return acc;
-      //   }, {});
-
-      //   verticals_menu.children = verticals.map(({ id, name }) => ({
-      //     id,
-      //     name,
-      //     url: ''
-      //     // children: [...brand_mix_verticals[id]]
-      //     //   .map((b) => {
-      //     //     const brand = brands.find((brand) => brand.id === b);
-      //     //     return {
-      //     //       id: b,
-      //     //       name: brand?.name,
-      //     //       url: brand_plg_verticals[`${brand.id}`]?.has(id)
-      //     //         ? `/brands/${brand?.slug}/planograms?vertical=${id}`
-      //     //         : `/brands/${brand?.slug}/mix?vertical=${id}`,
-      //     //       children: [],
-      //     //       hasChildren: false
-      //     //     };
-      //     //   })
-      //     //   .sort((a, b) => a.name.localeCompare(b.name))
-      //   }));
-      // }
 
       // Build a list of image URLs to prefetch
       try {
