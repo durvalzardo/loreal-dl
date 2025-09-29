@@ -6,7 +6,7 @@
     alt: string;
     id: string;
     href: string;
-    size: 'lg' | 'max';
+    size?: 'lg' | 'max';
     onLoad?: () => void;
     imageClass?: string;
   };

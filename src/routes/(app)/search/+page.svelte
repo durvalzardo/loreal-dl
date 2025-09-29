@@ -5,6 +5,7 @@
   import MixCard from '../brands/[slug]/mix/MixCard.svelte';
   import Planogram from '../brands/[slug]/planograms/components/Planogram.svelte';
   import { getBrand } from '$lib/stores/brands.svelte';
+  import AssetImage from '$lib/components/Image/AssetImage.svelte';
 
   let { data } = $props();
 </script>
@@ -39,13 +40,18 @@
   >
     {#each data.results.entries() as [key, value]}
       {#if value.length > 0}
-        <!-- <h2 class="text-size-22 font-essentielle-bold text-center">{key}</h2> -->
-
         {#each value as item}
           {#if key === 'Planogramas'}
-            <a href="/brands/{item.brand.slug}/planograms?selected={item.id}&tab={item.type}">
+            <a
+              href="/brands/{getBrand(item.brand?.id)
+                ?.slug}/planograms?selected={item.id}&tab={item.type}"
+            >
               <Planogram {item} />
             </a>
+          {:else if key === 'Marcas'}
+            <div class="mx-auto w-1/2">
+              <AssetImage href="/brands/{getBrand(item.id)?.slug}" id={item.logo} alt={item.name} />
+            </div>
           {:else if key === 'MIX'}
             <a href="/brands/{getBrand(item.brand)?.slug}/mix">
               <MixCard {item} />

@@ -40,9 +40,9 @@
 
       <div class="grid grid-cols-3 gap-4 md:grid-cols-5">
         {#each brands as brand}
-          <a href={`brands/${brand.slug}`} class="min-h-20 hover:bg-gray-100">
-            <AssetImage id={brand.logo} alt={brand.name} />
-          </a>
+          <div class="min-h-20 hover:bg-gray-100">
+            <AssetImage href={`brands/${brand.slug}`} id={brand.logo} alt={brand.name} />
+          </div>
         {/each}
       </div>
     </div>

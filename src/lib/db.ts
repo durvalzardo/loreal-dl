@@ -32,7 +32,6 @@ type Schema = {
   content_categories: EntityTable<ContentCategory, 'id'>;
   banners: EntityTable<Banner, 'id'>;
   collections: EntityTable<Collections, 'collection'>;
-  product_mix: EntityTable<ProductMix, 'id'>;
   verticals: EntityTable<Vertical, 'id'>;
 };
 
@@ -52,7 +51,6 @@ const stores = {
   content_categories: 'id, name',
   banners: 'id, name',
   collections: 'collection',
-  product_mix: 'id, description',
   verticals: 'id'
 };
 
