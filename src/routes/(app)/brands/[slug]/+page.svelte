@@ -98,7 +98,7 @@
         id={brand?.logo}
         alt={brand?.name}
         size="sm"
-        class="flex w-1/2 items-center justify-center"
+        class="mx-auto flex w-1/2 items-center justify-center"
       />
     {/if}
   </div>
