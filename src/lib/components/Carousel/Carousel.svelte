@@ -68,6 +68,7 @@
       <AssetImage
         id={item.image}
         alt={item.name}
+        href={item.link}
         imageClass="sm:w-full sm:h-full sm:object-cover sm:object-bottom"
       ></AssetImage>
       {#key itemsState.index}
@@ -75,6 +76,7 @@
           <AssetImage
             id={item.image}
             alt={item.name}
+            href={item.link}
             imageClass="sm:w-full sm:h-full sm:object-cover sm:object-bottom"
           ></AssetImage>
         </div>

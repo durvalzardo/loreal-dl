@@ -69,7 +69,7 @@ const stores = {
 };
 
 // To delete all data, just bump the version number
-db.version(19)
+db.version(20)
   .stores(stores)
   .upgrade((tx) => {
     tx.storeNames.map((tbl) => tx.table(tbl).clear());
