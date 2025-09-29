@@ -43,7 +43,7 @@
           <AssetImage
             id={item.planograms[0]?.directus_files_id}
             alt={item.title}
-            imageClass="h-80 w-full object-cover"
+            imageClass="h-80 w-full object-contain"
           />
         {/if}
         <Button
