@@ -99,11 +99,6 @@ export type Planogram = {
   images: DirectusFile[];
   planograms: DirectusFile[];
   share?: string;
-  sizes: {
-    id: number;
-    planograms_id: number;
-    product_sizes_id: number;
-  }[];
   title: string;
   type: string;
   vertical: Vertical;
@@ -124,7 +119,6 @@ export type ProductMix = {
   type: number;
   ean: string;
   description: string;
-  sizes: number[];
   channels: number[];
 };
 
@@ -140,21 +134,6 @@ export type Vertical = {
   id: number;
   name: string;
   image: string;
-};
-
-export type Size = {
-  id: number;
-  size: string;
-};
-
-export type PLV = {
-  brand: number;
-  date_created: string;
-  description: string;
-  id: number;
-  image: string;
-  title: string;
-  type: 'images' | 'text';
 };
 
 export type Profile = {

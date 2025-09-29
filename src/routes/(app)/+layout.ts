@@ -53,6 +53,7 @@ export const load: LayoutLoad = async ({ fetch }) => {
     getProductChannels(),
     getProductVerticals(),
     getBanners(),
+    getMixFamilies(),
     getNotifications()
   ]).then(
     async ([
@@ -64,6 +65,7 @@ export const load: LayoutLoad = async ({ fetch }) => {
       channelsData,
       verticalsData,
       bannersData,
+      mixFamiliesData,
       notificationsData
     ]) => {
       brands = brandsData;
@@ -91,14 +93,9 @@ export const load: LayoutLoad = async ({ fetch }) => {
         return;
       }
 
-      await Promise.all([getMix(), getMixCategories(), getMixFamilies()]);
+      await Promise.all([getMix(), getMixCategories()]);
 
       const categories = brands.reduce((acc, brand) => {
-        // const category = brand.category;
-        // if (!acc[category.name]) {
-        //   acc[category.name] = { id: category.id, name: category.name, children: [] };
-        // }
-        // acc[category.name].children.push({ ...brand, url: `/brands/${brand.slug}` });
         return acc;
       }, {});
 
@@ -117,6 +114,8 @@ export const load: LayoutLoad = async ({ fetch }) => {
 
       // Build a list of image URLs to prefetch
       try {
+        // Banners
+        banners.forEach(({ image }) => image && prefetchImages.add(`${image}?key=lg`));
         //  Logos
         brands.forEach(
           ({ logo: img }) => img && prefetchImages.add(`${img}/${img}.avif?key=av-sm`)
@@ -127,12 +126,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
             ({ directus_files_id: img }) => img && prefetchImages.add(`${img}?key=lg`)
           )
         );
-        // Golden Rules
-        brands.forEach(({ golden_rules }) =>
-          golden_rules?.forEach(
-            ({ directus_files_id: img }) => img && prefetchImages.add(`${img}?key=lg`)
-          )
-        );
         // Pillars
         brands.forEach(({ pillars }) =>
           pillars?.forEach(
@@ -140,13 +133,11 @@ export const load: LayoutLoad = async ({ fetch }) => {
           )
         );
 
-        // Planograms Images
-        planograms.forEach(({ images }) =>
-          images?.forEach(
-            ({ directus_files_id: img }) =>
-              img && prefetchImages.add(`${img}/${img}.avif?key=av-lg`)
-          )
+        // mix_families
+        mixFamiliesData.forEach(
+          ({ image }) => image && prefetchImages.add(`${image}/${image}.avif?key=av-lg`)
         );
+
         // Planograms
         planograms.forEach(({ planograms }) =>
           planograms?.forEach(

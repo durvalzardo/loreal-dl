@@ -12,10 +12,7 @@ import type {
   Mix,
   MixCategory,
   MixFamily,
-  Place,
   Planogram,
-  PLV,
-  ProductFamily,
   ProductMix,
   Size,
   Vertical
@@ -31,16 +28,12 @@ type Schema = {
   mix_categories: EntityTable<MixCategory, 'id'>;
   mix_families: EntityTable<MixFamily, 'id'>;
   notifications: EntityTable<Notification, 'id'>;
-  places: EntityTable<Place, 'id'>;
   planograms: EntityTable<Planogram, 'id'>;
-  sizes: EntityTable<Size, 'id'>;
   content_categories: EntityTable<ContentCategory, 'id'>;
   banners: EntityTable<Banner, 'id'>;
   collections: EntityTable<Collections, 'collection'>;
-  product_families: EntityTable<ProductFamily, 'id'>;
   product_mix: EntityTable<ProductMix, 'id'>;
   verticals: EntityTable<Vertical, 'id'>;
-  plv: EntityTable<PLV, 'id'>;
 };
 
 const db = new Dexie('guiaexec-dl') as Dexie & Schema;
@@ -55,17 +48,12 @@ const stores = {
   mix_categories: 'id',
   mix_families: 'id',
   notifications: 'id',
-  places: 'id, title',
   planograms: 'id, title',
-  sizes: 'id, size',
   content_categories: 'id, name',
   banners: 'id, name',
   collections: 'collection',
-  product_families: 'id',
   product_mix: 'id, description',
-  verticals: 'id',
-  plv: 'id',
-  plv_link: 'id'
+  verticals: 'id'
 };
 
 // To delete all data, just bump the version number

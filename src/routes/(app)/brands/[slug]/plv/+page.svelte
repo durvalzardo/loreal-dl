@@ -6,20 +6,12 @@
   import Zoomout from '$lib/icons/Zoomout.svelte';
   import { twMerge } from 'tailwind-merge';
   import { getBrand } from '$lib/stores/brands.svelte';
-  import { plv as plvStore } from '$lib/stores/plv.svelte';
-  import type { PLV } from '$lib/types/types';
-  import Plv from './plv.svelte';
   import { tick } from 'svelte';
   import ZoomedImage from '$lib/components/Image/ZoomedImage.svelte';
 
   let brand = $state(getBrand(page.params.slug));
 
-  let plv: PLV | null = $state(null);
 
-  let plvState = $state({
-    images: plvStore?.data?.filter((item) => item.brand === brand?.id && item.type === 'images'),
-    texts: plvStore?.data?.filter((item) => item.brand === brand?.id && item.type === 'text')
-  });
   let tab: 'orientations' | 'materials' = $state(
     plvState.images.length ? 'materials' : 'orientations'
   );

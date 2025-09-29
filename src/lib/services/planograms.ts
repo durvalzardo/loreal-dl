@@ -10,7 +10,6 @@ const fields = [
   'brand.id',
   'vertical.*',
   'channels.*',
-  'sizes.*',
   'images.*',
   'planograms.*'
 ];

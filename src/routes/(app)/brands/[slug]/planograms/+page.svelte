@@ -43,15 +43,6 @@
     ).toSorted((a, b) => a.name.localeCompare(b.name))
   );
 
-  const pSizes = new Set(
-    planograms.data.filter(({ sizes }) => sizes.length > 0).flatMap(({ sizes }) => sizes)
-  );
-  const sizes = planograms?.productSizes
-    ?.filter(({ id }) => pSizes.has(id))
-    ?.map(({ id, size }) => ({ id, name: size }));
-
-  let sizeFilter = $state(0);
-
   const vertical_ids = $derived(verticals.map(({ id }) => id));
   let verticalFilter = $state(0);
 
@@ -147,20 +138,6 @@
       tabs.select(tabs.currentTab);
     }}
   ></Select>
-  {#if sizes?.length > 0}
-    <Select
-      class="font-essentielle-bold text-base md:max-w-96"
-      type="normal"
-      placeholder={sizeFilter
-        ? sizes.find(({ id }) => id === sizeFilter)?.name
-        : 'Selecione o Tamanho'}
-      items={sizes}
-      onChange={({ id }) => {
-        sizeFilter = sizeFilter === id ? 0 : id;
-        tabs.select(tabs.currentTab);
-      }}
-    ></Select>
-  {/if}
 </div>
 <Divider></Divider>
 {#if !drawer.indirect}
@@ -230,11 +207,7 @@
     {#if ['images', 'planogram', 'share'].includes(tabs.currentTab)}
       {@const items = tabs.tabs
         .find((item) => item.id === tabs.currentTab)
-        ?.items.filter(
-          (item) =>
-            (!sizeFilter || item.sizes.includes(sizeFilter)) &&
-            (!verticalFilter || item.vertical.id === verticalFilter)
-        )
+        ?.items.filter((item) => !verticalFilter || item.vertical.id === verticalFilter)
         ?.sort((a, b) => (tabs.currentTab === 'share' ? a.title.localeCompare(b.title) : 0))}
       {#if items}
         <div
