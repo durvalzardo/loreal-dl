@@ -1,9 +1,6 @@
 <script lang="ts">
   import { afterNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
-  import Loreal from '$lib/icons/Loreal.svelte';
-  import LorealDesktop from '$lib/icons/LorealDesktop.svelte';
-  import LorealLight from '$lib/icons/LorealLight.svelte';
   import Menu from '$lib/icons/Menu.svelte';
   import Search from '$lib/icons/Search.svelte';
   import { drawer } from '$lib/stores/Drawer/state.svelte';
@@ -102,7 +99,7 @@
             {#if page.url.pathname === '/'}
               <img src="/loreal-white.png" width="191" alt="L'Oreal Luxe" />
             {:else}
-              <img src="/loreal-white.png" width="191" alt="L'Oreal Luxe" />
+              <img src="/loreal.png" width="191" alt="L'Oreal Luxe" />
             {/if}
           </span>
         </a>
