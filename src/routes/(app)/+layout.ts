@@ -13,7 +13,6 @@ import type {
   Channel,
   Vertical,
   Faq,
-  PLV,
   Notification
 } from '$lib/types/types';
 import { setNotification } from '$lib/stores/notifications.svelte';
@@ -26,10 +25,9 @@ import { getBanners } from '$lib/services/banners';
 import { setBanners } from '$lib/stores/banners.svelte';
 import { getProductChannels, getProductVerticals } from '$lib/services/product';
 import { setProductChannels, setProductVerticals } from '$lib/stores/product.svelte';
+import { getMix, getMixCategories, getMixFamilies } from '$lib/services/mix';
 import { setFaqs } from '$lib/stores/faq.svelte';
 import { getFaq } from '$lib/services/faq';
-import { getPLV } from '$lib/services/plv';
-import { setPLV } from '$lib/stores/plv.svelte';
 import { getNotifications } from '$lib/services/notifications';
 
 export const load: LayoutLoad = async ({ fetch }) => {
@@ -44,7 +42,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
   let banners: Banner[] = [];
   let verticals: Vertical[] = [];
   let notifications: Notification[] = [];
-  let plv: PLV[] = [];
   const prefetchImages: Set<string> = new Set();
 
   await Promise.all([
@@ -56,10 +53,10 @@ export const load: LayoutLoad = async ({ fetch }) => {
     getProductChannels(),
     getProductVerticals(),
     getBanners(),
-    getPLV(),
+    getMixFamilies(),
     getNotifications()
   ]).then(
-    ([
+    async ([
       brandsData,
       faqData,
       planogramsData,
@@ -68,7 +65,7 @@ export const load: LayoutLoad = async ({ fetch }) => {
       channelsData,
       verticalsData,
       bannersData,
-      plvData,
+      mixFamiliesData,
       notificationsData
     ]) => {
       brands = brandsData;
@@ -79,7 +76,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
       channels = channelsData;
       verticals = verticalsData;
       banners = bannersData;
-      plv = plvData;
       notifications = notificationsData;
 
       setBrands(brands);
@@ -90,7 +86,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
       setProductChannels(channels);
       setProductVerticals(verticals);
       setBanners(banners);
-      setPLV(plv);
       setNotification(notifications?.[0]);
 
       if (!brands?.length) {
@@ -98,12 +93,9 @@ export const load: LayoutLoad = async ({ fetch }) => {
         return;
       }
 
+      await Promise.all([getMix(), getMixCategories()]);
+
       const categories = brands.reduce((acc, brand) => {
-        // const category = brand.category;
-        // if (!acc[category.name]) {
-        //   acc[category.name] = { id: category.id, name: category.name, children: [] };
-        // }
-        // acc[category.name].children.push({ ...brand, url: `/brands/${brand.slug}` });
         return acc;
       }, {});
 
@@ -120,40 +112,10 @@ export const load: LayoutLoad = async ({ fetch }) => {
         hasChildren: false
       }));
 
-      // const verticals_menu = drawer.menu.find(({ name }) => name === 'Ambientes');
-      // if (verticals_menu) {
-      //   const brand_plg_verticals = planograms.reduce((acc, cur) => {
-      //     const brand_id = String(cur.brand.id);
-      //     if (!acc.hasOwnProperty(cur.brand.id)) {
-      //       acc[brand_id] = new Set();
-      //     }
-      //     acc[brand_id].add(cur.vertical.id);
-      //     return acc;
-      //   }, {});
-
-      //   verticals_menu.children = verticals.map(({ id, name }) => ({
-      //     id,
-      //     name,
-      //     url: ''
-      //     // children: [...brand_mix_verticals[id]]
-      //     //   .map((b) => {
-      //     //     const brand = brands.find((brand) => brand.id === b);
-      //     //     return {
-      //     //       id: b,
-      //     //       name: brand?.name,
-      //     //       url: brand_plg_verticals[`${brand.id}`]?.has(id)
-      //     //         ? `/brands/${brand?.slug}/planograms?vertical=${id}`
-      //     //         : `/brands/${brand?.slug}/mix?vertical=${id}`,
-      //     //       children: [],
-      //     //       hasChildren: false
-      //     //     };
-      //     //   })
-      //     //   .sort((a, b) => a.name.localeCompare(b.name))
-      //   }));
-      // }
-
       // Build a list of image URLs to prefetch
       try {
+        // Banners
+        banners.forEach(({ image }) => image && prefetchImages.add(`${image}?key=lg`));
         //  Logos
         brands.forEach(
           ({ logo: img }) => img && prefetchImages.add(`${img}/${img}.avif?key=av-sm`)
@@ -164,12 +126,6 @@ export const load: LayoutLoad = async ({ fetch }) => {
             ({ directus_files_id: img }) => img && prefetchImages.add(`${img}?key=lg`)
           )
         );
-        // Golden Rules
-        brands.forEach(({ golden_rules }) =>
-          golden_rules?.forEach(
-            ({ directus_files_id: img }) => img && prefetchImages.add(`${img}?key=lg`)
-          )
-        );
         // Pillars
         brands.forEach(({ pillars }) =>
           pillars?.forEach(
@@ -177,13 +133,11 @@ export const load: LayoutLoad = async ({ fetch }) => {
           )
         );
 
-        // Planograms Images
-        planograms.forEach(({ images }) =>
-          images?.forEach(
-            ({ directus_files_id: img }) =>
-              img && prefetchImages.add(`${img}/${img}.avif?key=av-lg`)
-          )
+        // mix_families
+        mixFamiliesData.forEach(
+          ({ image }) => image && prefetchImages.add(`${image}/${image}.avif?key=av-lg`)
         );
+
         // Planograms
         planograms.forEach(({ planograms }) =>
           planograms?.forEach(

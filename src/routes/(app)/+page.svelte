@@ -4,17 +4,14 @@
   import Card from '$lib/components/Card/Card.svelte';
   import Carousel from '$lib/components/Carousel/Carousel.svelte';
   import { fade } from 'svelte/transition';
-  import { goto } from '$app/navigation';
 
   import { banners } from '$lib/stores/banners.svelte.js';
   import { getLastPost } from '$lib/stores/content.svelte.js';
-  import { search } from '$lib/stores/search.svelte.js';
 
   const { data } = $props();
   const { brands } = data;
 
-  let header = banners.data.find((banner) => banner.position === 'header');
-  let carrousel = banners.data.filter((banner) => banner.position === 'secondary');
+  let header = banners.data.filter((banner) => banner.position === 'header');
 
   const post = getLastPost();
 </script>
@@ -26,10 +23,10 @@
 </svelte:head>
 
 <div>
-  <section class="relative w-full bg-gray-800 bg-cover bg-no-repeat">
+  <section class="relative w-full bg-white bg-cover bg-no-repeat">
     {#if header}
-      <AssetImage id={header.image} alt={header.name} imageClass="object-cover w-full md:h-[580px] "
-      ></AssetImage>
+      <Carousel items={header} transition={(node) => fade(node, { duration: 1000 })} duration={8000}
+      ></Carousel>
     {/if}
   </section>
 
@@ -41,24 +38,17 @@
         <a href="/guide" data-sveltekit-preload-data="tap">Marcas</a>
       </h3>
 
-      <div class="grid grid-cols-3 gap-4">
+      <div class="grid grid-cols-3 gap-4 md:grid-cols-5">
         {#each brands as brand}
-          <a href={`brands/${brand.slug}`} class="min-h-20 hover:bg-gray-100">
-            <AssetImage id={brand.logo} alt={brand.name} />
-          </a>
+          <div class="min-h-20 hover:bg-gray-100">
+            <AssetImage href={`brands/${brand.slug}`} id={brand.logo} alt={brand.name} />
+          </div>
         {/each}
       </div>
     </div>
   </section>
 
-  <section class="bg-white px-6 py-8 sm:mx-auto sm:max-w-5xl">
-    <Carousel
-      items={carrousel}
-      transition={(node) => fade(node, { duration: 1000 })}
-      duration={4000}
-    ></Carousel>
-  </section>
-  <section class="gradient flex flex-col items-center gap-y-5 px-6 py-8 sm:gap-y-0">
+  <section class="gradient mt-8 flex flex-col items-center gap-y-5 px-6 py-8 sm:gap-y-0">
     <h2
       class="text-size-28 font-royale text-gray-dark sm:text-h2-desktop max-w-44 text-center sm:max-w-full sm:pb-5"
     >

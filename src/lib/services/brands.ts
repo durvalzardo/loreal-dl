@@ -2,18 +2,7 @@ import { fetchOrLoad } from '$lib/db';
 import type { Brand } from '$lib/types/types';
 import { get } from './api';
 
-const fields = [
-  // 'id',
-  // 'name',
-  // 'logo',
-  // 'source',
-  // 'category.id',
-  // 'category.name',
-  // 'arrivals.*',
-  // 'golden_rules.*',
-  // 'pillars.*'
-  '*'
-];
+const fields = ['*', 'arrivals.*', 'pillars.*'];
 
 export const getBrands = async (): Promise<Brand[]> =>
   (

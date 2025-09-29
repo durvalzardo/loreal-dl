@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { afterNavigate } from '$app/navigation';
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import Divider from '$lib/components/Divider/Divider.svelte';
   import AssetImage from '$lib/components/Image/AssetImage.svelte';
   import Storyline from '$lib/components/Storyline/Storyline.svelte';
-  import { content } from '$lib/stores/content.svelte';
+  import { getContentPosts } from '$lib/services/content';
   import { error } from '@sveltejs/kit';
+  import { onMount } from 'svelte';
 
   const sections = {
     cycle: {
@@ -22,20 +23,23 @@
     }
   };
 
-  let pageSection = $derived(page.params.section);
-  let section = $derived(sections[pageSection]);
-  let title = $derived(section?.title);
-  let post = $derived(content.data.find(({ category }) => category === section?.category_id));
-  let items = $derived(
-    post?.files.map(({ id, directus_files_id }) => ({ id, url: directus_files_id }))
-  );
+  const pageSection = $derived(page.params.section);
+  const section = $derived(sections[pageSection]);
+  const title = $derived(section?.title);
 
-  let item = $state(items?.length ? items[0] : null);
+  let post = $state();
+  let items = $state([]);
+  let item = $state();
 
-  afterNavigate(() => {
+  onMount(async () => {
     if (!Object.hasOwn(sections, pageSection)) {
       error(404);
     }
+
+    const content = await getContentPosts();
+    post = content.find(({ category }) => category === section?.category_id);
+    items = post?.files.map(({ id, directus_files_id }) => ({ id, url: directus_files_id }));
+    item = items?.length ? items[0] : null;
   });
 </script>
 
@@ -44,7 +48,7 @@
   <meta name="description" content={title} />
 </svelte:head>
 
-<Storyline {items} bind:item onclose={() => history.back()}>
+<Storyline {items} bind:item onclose={() => goto('/')}>
   {#snippet header()}
     <div class="flex w-full flex-col items-center justify-center gap-y-4">
       <h1 class="text-size-22 md:text-h2-desktop font-essentielle-light pb-5 md:pb-2">

@@ -1,12 +1,12 @@
 {
   "name": "loreal-front",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
     "hmg": "vite build --mode staging && cd build && zip -vr9 dl-$(git branch --show-current)-hmg.zip . && scp dl-$(git branch --show-current)-hmg.zip loreal:~/",
-    "build": "vite build",
+    "build": "vite build --mode production",
     "preview": "vite preview",
     "bundle": "cd build && zip -vr9 dl-$(git branch --show-current).zip .",
     "prepublish": "npm run bundle",

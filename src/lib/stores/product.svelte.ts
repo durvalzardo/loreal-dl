@@ -1,16 +1,14 @@
-import type { Channel, ProductFamily, ProductMix, Size, Vertical } from '$lib/types/types';
+import type { Channel, ProductFamily, ProductMix, Vertical } from '$lib/types/types';
 
 const data: ProductMix[] = [];
 const families: ProductFamily[] = [];
 const channels: Channel[] = [];
-const sizes: Size[] = [];
 const verticals: Vertical[] = [];
 
 export const mix = $state({
   data,
   channels,
   families,
-  sizes,
   verticals
 });
 
@@ -36,14 +34,6 @@ export function setProductFamilies(data: ProductFamily[]) {
 
 export function getProductFamilies(): ProductFamily[] {
   return mix.families;
-}
-
-export function setProductSizes(data: Size[]) {
-  mix.sizes = data;
-}
-
-export function getProductSizes(): Size[] {
-  return mix.sizes;
 }
 
 export function setProductVerticals(data: Vertical[]) {

@@ -7,10 +7,8 @@ export const load = async ({ url }) => {
   async function getResultsFromDB(searchTerm: string) {
     const searchConfig = [
       { label: 'Marcas', table: 'brands', field: 'name' },
-      { label: 'Móveis', table: 'places', field: 'title' },
       { label: 'Planogramas', table: 'planograms', field: 'title' },
-      { label: 'MIX', table: 'product_mix', field: 'description' },
-      { label: 'PLV', table: 'plv', field: 'title' }
+      { label: 'MIX', table: 'mix', field: 'description' }
     ];
 
     const results = new Map(searchConfig.map(({ label }) => [label, []]));
@@ -18,16 +16,8 @@ export const load = async ({ url }) => {
     const searchPromises = searchConfig.map(async ({ label, table, field }) => {
       const res = await db[table].toArray();
       let filtered = res;
-      if (label === 'PLV') {
-        filtered = res.filter(
-          (item) =>
-            (item[field].toLowerCase().includes(searchTerm.toLowerCase()) &&
-              item.type === 'images') ||
-            (item.description.toLowerCase().includes(searchTerm.toLowerCase()) &&
-              item.type === 'images')
-        );
-      } else if (label === 'MIX') {
-        const families = await getCachedData('product_families');
+      if (label === 'MIX') {
+        const families = await getCachedData('mix_families');
         const byFamily = (item: any) => {
           const family = families?.find(({ id }) => id === Number(item.family));
           return family && family.name.toLowerCase().includes(searchTerm.toLowerCase());
@@ -50,16 +40,17 @@ export const load = async ({ url }) => {
     });
 
     await Promise.all(searchPromises);
+    console.log(results);
     return results;
   }
 
   const results = await getResultsFromDB(search);
 
   if (results.get('MIX')) {
-    const families = await getCachedData('product_families');
+    const families = await getCachedData('mix_families');
     const mix_data: ProductMix[] = results.get('MIX') ?? [];
     const mix = mix_data.reduce((acc, cur) => {
-      const { family, EAN, brand, description } = cur;
+      const { family, ean, brand, description } = cur;
       if (!acc[family]) {
         const _family = families?.find(({ id }) => id === Number(family));
         acc[family] = {
@@ -70,7 +61,7 @@ export const load = async ({ url }) => {
         };
       }
 
-      acc[family].products[EAN] = description;
+      acc[family].products[ean] = description;
       return acc;
     }, Object());
 

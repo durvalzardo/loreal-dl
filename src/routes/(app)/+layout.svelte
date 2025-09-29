@@ -37,5 +37,10 @@
 </script>
 
 <div class="gradient flex flex-1 flex-col">
-  {@render children()}
+  <svelte:boundary>
+    {@render children()}
+    {#snippet pending()}
+      <div class="font-essentielle w-full py-8 text-center">Carregando...</div>
+    {/snippet}
+  </svelte:boundary>
 </div>

@@ -4,16 +4,15 @@ import type {
   Brand,
   Channel,
   Collections,
-  Company,
   ContentCategory,
   ContentPost,
   Faq,
   Form,
   Notification,
-  Place,
+  Mix,
+  MixCategory,
+  MixFamily,
   Planogram,
-  PLV,
-  ProductFamily,
   ProductMix,
   Size,
   Vertical
@@ -23,20 +22,17 @@ type Schema = {
   brands: EntityTable<Brand, 'id'>;
   content: EntityTable<ContentPost, 'id'>;
   channels: EntityTable<Channel, 'id'>;
-  companies: EntityTable<Company, 'cnpj'>;
   faq: EntityTable<Faq, 'id'>;
   forms: EntityTable<Form, 'id'>;
+  mix: EntityTable<Mix, 'id'>;
+  mix_categories: EntityTable<MixCategory, 'id'>;
+  mix_families: EntityTable<MixFamily, 'id'>;
   notifications: EntityTable<Notification, 'id'>;
-  places: EntityTable<Place, 'id'>;
   planograms: EntityTable<Planogram, 'id'>;
-  sizes: EntityTable<Size, 'id'>;
   content_categories: EntityTable<ContentCategory, 'id'>;
   banners: EntityTable<Banner, 'id'>;
   collections: EntityTable<Collections, 'collection'>;
-  product_families: EntityTable<ProductFamily, 'id'>;
-  product_mix: EntityTable<ProductMix, 'id'>;
   verticals: EntityTable<Vertical, 'id'>;
-  plv: EntityTable<PLV, 'id'>;
 };
 
 const db = new Dexie('guiaexec-dl') as Dexie & Schema;
@@ -44,26 +40,22 @@ const db = new Dexie('guiaexec-dl') as Dexie & Schema;
 const stores = {
   brands: 'id, name',
   content: 'id, title',
-  companies: 'cnpj, name',
   channels: 'id',
   faq: 'id',
   forms: 'id',
+  mix: 'id, brand',
+  mix_categories: 'id',
+  mix_families: 'id',
   notifications: 'id',
-  places: 'id, title',
   planograms: 'id, title',
-  sizes: 'id, size',
   content_categories: 'id, name',
   banners: 'id, name',
   collections: 'collection',
-  product_families: 'id',
-  product_mix: 'id, description',
-  verticals: 'id',
-  plv: 'id',
-  plv_link: 'id'
+  verticals: 'id'
 };
 
 // To delete all data, just bump the version number
-db.version(19)
+db.version(20)
   .stores(stores)
   .upgrade((tx) => {
     tx.storeNames.map((tbl) => tx.table(tbl).clear());
@@ -88,6 +80,10 @@ export async function getCachedData(store: keyof Schema) {
     return db[store].toArray();
   }
   return [];
+}
+
+export async function getCachedDataWhere(store: keyof Schema, index: string, value: string) {
+  return db[store].where(index).equals(value).toArray() || [];
 }
 
 export async function getRecord(store: keyof Schema, id: number | string) {

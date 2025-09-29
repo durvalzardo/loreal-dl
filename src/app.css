@@ -89,7 +89,7 @@
   }
 
   .filtered {
-    @apply bg-gray-muted text-white;
+    @apply bg-lux !ring-0;
   }
 
   .no-scrollbar::-webkit-scrollbar {

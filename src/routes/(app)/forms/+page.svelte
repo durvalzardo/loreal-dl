@@ -30,6 +30,6 @@
   <div
     class="sm:gradient flex w-full flex-1 flex-col sm:max-w-[500px] sm:justify-center sm:self-center sm:py-20"
   >
-    <Menu class="" items={menu} chevron_enabled={true}></Menu>
+    <Menu btnClass="text-left" items={menu} chevron_enabled={true}></Menu>
   </div>
 </div>
