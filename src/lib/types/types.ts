@@ -53,6 +53,18 @@ export type Banner = {
   status: string;
 };
 
+export type Category = {
+  id: number;
+  title: string;
+};
+
+export type Visual = {
+  id: number;
+  image: string;
+  brand: number;
+  category?: Category;
+};
+
 export type ContentPost = {
   id: number;
   status: string;
@@ -95,6 +107,7 @@ export type Place = {
 export type Planogram = {
   id: number;
   brand: { id: number };
+  category: Category;
   channels: Channel[];
   images: DirectusFile[];
   planograms: DirectusFile[];

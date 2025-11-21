@@ -13,9 +13,8 @@ import type {
   MixCategory,
   MixFamily,
   Planogram,
-  ProductMix,
-  Size,
-  Vertical
+  Vertical,
+  Visual
 } from './types/types';
 
 type Schema = {
@@ -33,6 +32,7 @@ type Schema = {
   banners: EntityTable<Banner, 'id'>;
   collections: EntityTable<Collections, 'collection'>;
   verticals: EntityTable<Vertical, 'id'>;
+  visuais: EntityTable<Visual, 'id'>;
 };
 
 const db = new Dexie('guiaexec-dl') as Dexie & Schema;
@@ -51,11 +51,12 @@ const stores = {
   content_categories: 'id, name',
   banners: 'id, name',
   collections: 'collection',
-  verticals: 'id'
+  verticals: 'id',
+  visuais: 'id'
 };
 
 // To delete all data, just bump the version number
-db.version(20)
+db.version(21)
   .stores(stores)
   .upgrade((tx) => {
     tx.storeNames.map((tbl) => tx.table(tbl).clear());

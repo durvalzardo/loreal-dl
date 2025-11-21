@@ -8,6 +8,7 @@ const fields = [
   'title',
   'share',
   'brand.id',
+  'category.*',
   'vertical.*',
   'channels.*',
   'images.*',

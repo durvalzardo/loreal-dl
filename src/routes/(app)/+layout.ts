@@ -22,6 +22,7 @@ import { getContentPosts, getContentCategories } from '$lib/services/content';
 import { setContentPosts } from '$lib/stores/content.svelte';
 import { setContentCategories } from '$lib/stores/content_categories.svelte';
 import { getBanners } from '$lib/services/banners';
+import { getVisuals } from '$lib/services/visuals';
 import { setBanners } from '$lib/stores/banners.svelte';
 import { getProductChannels, getProductVerticals } from '$lib/services/product';
 import { setProductChannels, setProductVerticals } from '$lib/stores/product.svelte';
@@ -53,6 +54,7 @@ export const load: LayoutLoad = async ({ fetch }) => {
     getProductChannels(),
     getProductVerticals(),
     getBanners(),
+    getVisuals(),
     getMixFamilies(),
     getNotifications()
   ]).then(
@@ -65,6 +67,7 @@ export const load: LayoutLoad = async ({ fetch }) => {
       channelsData,
       verticalsData,
       bannersData,
+      visualsData,
       mixFamiliesData,
       notificationsData
     ]) => {
@@ -154,6 +157,9 @@ export const load: LayoutLoad = async ({ fetch }) => {
             ({ directus_files_id: img }) =>
               img && prefetchImages.add(`${img}/${img}.avif?key=av-lg`)
           )
+        );
+        visualsData.forEach(
+          ({ image }) => image && prefetchImages.add(`${image}/${image}.avif?key=av-lg`)
         );
       } catch (e) {
         console.error(e);
