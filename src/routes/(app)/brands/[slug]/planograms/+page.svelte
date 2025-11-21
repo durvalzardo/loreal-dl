@@ -43,6 +43,16 @@
     ).toSorted((a, b) => a.name.localeCompare(b.name))
   );
 
+  const categories = $derived(
+    planograms.data
+      .filter(({ category }) => category)
+      .map(({ category }) => category.title)
+      .filter((item, index, self) => self.indexOf(item) === index)
+      .sort((a, b) => a.localeCompare(b))
+      .map((name) => ({ id: name, name }))
+  );
+  let categoryFilter = $state('');
+
   const vertical_ids = $derived(verticals.map(({ id }) => id));
   let verticalFilter = $state(0);
 
@@ -138,6 +148,18 @@
       tabs.select(tabs.currentTab);
     }}
   ></Select>
+  {#if verticalFilter && categories.length > 1}
+    <Select
+      class="font-essentielle-bold text-base md:max-w-96"
+      type="normal"
+      placeholder={categoryFilter ? categoryFilter : 'Selecione a Categoria'}
+      items={categories}
+      onChange={({ id }) => {
+        categoryFilter = categoryFilter === id ? '' : id;
+        tabs.select(tabs.currentTab);
+      }}
+    ></Select>
+  {/if}
 </div>
 <Divider></Divider>
 {#if !drawer.indirect}
@@ -207,7 +229,11 @@
     {#if ['images', 'planogram', 'share'].includes(tabs.currentTab)}
       {@const items = tabs.tabs
         .find((item) => item.id === tabs.currentTab)
-        ?.items.filter((item) => !verticalFilter || item.vertical.id === verticalFilter)
+        ?.items.filter(
+          (item) =>
+            (!verticalFilter || item.vertical.id === verticalFilter) &&
+            (!categoryFilter || categoryFilter === item.category.title)
+        )
         ?.sort((a, b) => (tabs.currentTab === 'share' ? a.title.localeCompare(b.title) : 0))}
       {#if items}
         <div
