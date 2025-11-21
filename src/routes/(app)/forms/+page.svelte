@@ -9,7 +9,7 @@
 
   onMount(async () => {
     menu = await getForms().then((forms: Form[]) =>
-      forms.map(({ id, name, link }) => ({ id, name, url: link, children: [] }))
+      forms.map(({ id, name, link }) => ({ id, name, url: `/forms/${id}`, children: [] }))
     );
   });
 </script>
