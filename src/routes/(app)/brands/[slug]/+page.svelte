@@ -52,8 +52,6 @@
     ].filter((item) => !(drawer.indirect && item.name === 'Display Vigente'))
   );
 
-  setTimeout(() => console.log(mix[0]), 500);
-
   async function onNavigate(event: MouseEvent) {
     event.preventDefault();
 
