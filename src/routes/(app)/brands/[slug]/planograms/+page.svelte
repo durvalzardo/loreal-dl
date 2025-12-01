@@ -46,6 +46,7 @@
   const categories = $derived(
     planograms.data
       .filter(({ category }) => category)
+      .filter(({ vertical }) => !verticalFilter || vertical?.id === verticalFilter)
       .map(({ category }) => category.title)
       .filter((item, index, self) => self.indexOf(item) === index)
       .sort((a, b) => a.localeCompare(b))
