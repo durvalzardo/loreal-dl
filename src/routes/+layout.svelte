@@ -16,6 +16,7 @@
   import '../app.css';
   import Stories from './(app)/stories/[section]/+page.svelte';
   import Store from './(app)/store/+page.svelte';
+  import { checkVersion } from '$lib/services/version';
 
   let { children } = $props();
 
@@ -97,12 +98,17 @@
     detectSWUpdate();
   });
 
-  afterNavigate(() => {
+  afterNavigate(async () => {
     drawer.status = false;
     const header = document.getElementById('header');
     if (header) {
       header.scrollIntoView({ behavior: 'smooth' });
     }
+    await checkVersion().then((updated) => {
+      if (updated) {
+        window.location.reload();
+      }
+    });
   });
 </script>
 
